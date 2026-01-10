@@ -5,23 +5,70 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo List - Achmad Rizkiadi</title>
     <!-- CSS external -->
-     <link rel="stylesheet" href="CSS/styles.css">
-    <!--  -->
+    <link rel="stylesheet" href="CSS/styles.css">
+    <!-- CSS external -->
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Google -->
+     <!-- Google Fonts Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Google -->
 </head>
-<body>
-    <!-- Header Content -->
-    <header>
-        <h1>Todo List Website - Achmad Rizkiadi</h1>
-        <form>
-            <input type="text" placeholder="tulis disini">
-            <input type="time">
-            <input type="date">
-        </form>
-        <button>Add Todo</button>
+<body class="bg-gradient-to-br from-gray-950 via-gray-900 to-black min-h-screen text-gray-100 font-poppins flex flex-col items-center pt-12 px-4">
+
+    <!-- Header -->
+    <header class="mb-10 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold text-white tracking-tight drop-shadow-lg">
+            Todo List Website - By Achmad Rizkiadi
+        </h1>
     </header>
 
+    <!-- Main Content -->
+    <main class="w-full max-w-4xl bg-gray-800/40 backdrop-blur-lg rounded-2xl shadow-2xl border border-gray-700/50 p-8">
 
-    <!-- JS External -->
-    <Script src="js/scripts.js"></Script>
+        <!-- Input & Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-8"><input type="text" id="todo-input" placeholder="Add a todo..." class="flex-1 px-5 py-3 bg-gray-900 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 
+            focus:ring-blue-500 transition-all text-white placeholder-gray-500"><input type="date" id="todo-date" class="px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white
+            focus:outline-none focus:ring-2 focus:ring-blue-500"><input type="time" id="todo-time" class="px-4 py-3 bg-gray-900 border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500"><button onclick="addTodos()"
+            class="px-8 py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 font-semibold rounded-lg transition-all shadow-lg shadow-blue-900/30">Add Tod</button></div>
+
+        <!-- Control Buttons -->
+        <div class="flex flex-wrap gap-4 mb-8">
+            <button onclick="showTodayOnly()" class="px-6 py-2.5 bg-green-600 hover:bg-green-700 font-medium rounded-lg transition-all">Just Today</button>
+            <button onclick="renderTodos()" class="px-6 py-2.5 bg-gray-600 hover:bg-gray-700 font-medium rounded-lg transition-all">View All</button>
+            <button onclick="removeallTodos()" class="px-6 py-2.5 bg-red-600 hover:bg-red-700 font-medium rounded-lg transition-all ml-auto">Delete All</button>
+        </div>
+
+        <!-- Todo Table -->
+        <div class="overflow-x-auto rounded-xl border border-gray-700">
+            <table class="w-full text-left">
+                <thead class="bg-gray-900/70">
+                    <tr class="text-blue-300 uppercase tracking-wider text-lg">
+                        <th class="px-6 py-5 font-semibold">No</th>
+                        <th class="px-6 py-5 font-semibold">Task</th>
+                        <th class="px-6 py-5 font-semibold">Date</th>
+                        <th class="px-6 py-5 font-semibold">Time</th>
+                    </tr>
+                </thead>
+                <tbody id="todo-list" class="divide-y divide-gray-700">
+                    <!-- Items akan dirender oleh JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Empty state fallback (opsional, ditangani JS juga) -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-8 text-gray-500 text-sm">
+        © 2026 Achmad Rizkiadi. All rights reserved.
+    </footer>
+
+    <!-- Script -->
+    <script src="js/scripts.js"></script>
 </body>
 </html>
